@@ -1,0 +1,29 @@
+Data->preprocessing->Modeling->Evaluation->Deployment
+useful columns:
+1. id
+2. title
+3. genres
+4. keywords
+5. overview
+6. cast
+7. crew
+Create new dataframe with these columns
+id overview genres keywords cast crew
+Merge two dataframes on title.
+Text vectorization
+Cosine similarity
+import pandas as pd
+import numpy as np  
+import ast
+import nltk
+nltk.download('punkt')
+nltk.download('wordnet')
+from nltk.stem.porter import PorterStemmer
+ps = PorterStemmer()
+def bag_of_words(text):
+    y=[]
+    for i in text.split():
+        y.append(ps.stem(i))
+    return " ".join(y)
+    # remove stop words
+    # remove spaces
